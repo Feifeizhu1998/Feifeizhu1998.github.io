@@ -24,7 +24,7 @@ window.SITE_DATA = {
       bioBeforeAdvisor:
         "目前于南京航空航天大学（NUAA）电子信息工程学院信息与通信工程专业攻读博士学位（2024 年入学），师从",
       bioAfterAdvisor:
-        "。研究工作围绕动态复杂电磁环境下的无人机射频信号识别、射频指纹识别（RFFI）与轻量化深度神经网络设计展开体系化探索，研究脉络涵盖从封闭集识别到开放集未知目标识别，并进一步向电磁频谱语义认知演进；当前重点研究基于频谱词元（Spectral Token）压缩理论的无人机时频信号识别方法与基础理论。"
+        "。研究工作围绕动态复杂电磁环境下的无人机射频信号识别、射频指纹识别（RFFI）与轻量化深度神经网络设计展开体系化探索，研究脉络涵盖从封闭集识别到开放集未知目标识别，并进一步向电磁频谱语义认知演进；当前重点研究基于频谱词元（Spectral Token）压缩理论的无人机识别方法与理论。"
     },
     en: {
       name: "Feifei Zhu",
@@ -34,7 +34,7 @@ window.SITE_DATA = {
       bioBeforeAdvisor:
         "I am currently pursuing the Ph.D. degree in Information and Communication Engineering with the College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics (NUAA), Nanjing, China, under the supervision of ",
       bioAfterAdvisor:
-        ". My work conducts a systematic investigation into drone RF signal recognition, radio frequency fingerprint identification (RFFI), and lightweight neural network design in dynamic electromagnetic environments—evolving from closed-set recognition to open-set identification and electromagnetic semantic cognition. Currently, I focus on spectral-token compression theory and methods for time-frequency drone RF recognition."
+        ". My work conducts a systematic investigation into drone RF signal recognition, radio frequency fingerprint identification (RFFI), and lightweight neural network design in dynamic electromagnetic environments—evolving from closed-set recognition to open-set identification and electromagnetic semantic cognition. Currently, I focus on spectral-token compression theory and methods for drone recognition."
     },
 
     links: {
@@ -64,13 +64,13 @@ window.SITE_DATA = {
   researchInterests: {
     zh: [
       "无人机射频信号与指纹识别体系（封闭集识别 → 开放集识别 → 频谱语义认知）",
-      "基于 Spectral Token 压缩理论的无人机时频识别方法与理论",
+      "基于 Spectral Token 压缩理论的无人机识别方法与理论",
       "动态复杂电磁环境下的轻量化深度神经网络设计",
       "智能无线物理层通信与空间调制技术"
     ],
     en: [
       "Systematic Drone RF & Fingerprint Identification (Closed-Set → Open-Set → Semantic Cognition)",
-      "Spectral-Token Compression Theory and Methods for Drone Time-Frequency Recognition",
+      "Spectral-Token Compression Theory and Methods for Drone Recognition",
       "Lightweight Deep Neural Networks in Dynamic Electromagnetic Environments",
       "Intelligent Physical-Layer Wireless Communications and Spatial Modulation"
     ]
@@ -189,7 +189,7 @@ window.SITE_DATA = {
     zh: {
       datasetTitle: "无人机射频识别数据集（百度网盘学术共享）",
       datasetDesc:
-        "面向动态电磁环境下无人机封闭集/开放集射频识别与时频特征分析构建的数据集，通过百度网盘提供下载（仅限非商业学术研究用途）。如需获取下载链接与提取码，请提交个人姓名、所在单位及学术/工作邮箱进行申请，核实后将通过邮件点对点回复。",
+        "面向动态电磁环境下无人机封闭集与开放集射频识别构建的数据集，通过百度网盘提供下载（仅限非商业学术研究用途）。如需获取下载链接与提取码，请提交个人姓名、所在单位及学术/工作邮箱进行申请，核实后将通过邮件点对点回复。",
       codeTitle: "开源实验代码",
       codeDesc:
         "围绕无人机射频指纹识别（RFFI）、固定分类器轻量化网络及通信物理层信号处理的实验代码托管于 GitHub：",
@@ -198,7 +198,7 @@ window.SITE_DATA = {
     en: {
       datasetTitle: "Drone RF Identification Datasets (Baidu Netdisk Academic Access)",
       datasetDesc:
-        "Datasets curated for closed-set/open-set drone RF identification and time-frequency analysis in dynamic environments are hosted on Baidu Netdisk for non-commercial academic research. To request the download link and extraction code, please submit your full name, institution/affiliation, and institutional email; access credentials will be sent upon verification.",
+        "Datasets curated for closed-set and open-set drone RF identification in dynamic environments are hosted on Baidu Netdisk for non-commercial academic research. To request the download link and extraction code, please submit your full name, institution/affiliation, and institutional email; access credentials will be sent upon verification.",
       codeTitle: "Open-Source Code",
       codeDesc:
         "Source code and simulation scripts for lightweight drone RF signal recognition, RFFI, and physical-layer wireless communications are maintained on GitHub:",
@@ -206,14 +206,14 @@ window.SITE_DATA = {
     }
   },
 
-  // 所获成果（包含动态环境RFFI、固定分类器轻量化网络、开放集识别与Spectral Token压缩时频识别等体系化成果）
+  // 所获成果（包含动态环境RFFI、固定分类器轻量化网络、开放集识别与Spectral Token压缩识别等体系化成果）
   achievements: {
     zh: [
-      "围绕动态环境无人机射频指纹识别（RFFI）与固定分类器轻量化网络开展系统性研究，拓展形成从封闭集识别、开放集（Open-Set）未知无人机识别到频谱语义认知与 Spectral Token 压缩时频识别的体系化方法。",
+      "围绕动态环境无人机射频指纹识别（RFFI）与固定分类器轻量化网络开展系统性研究，拓展形成从封闭集识别、开放集（Open-Set）未知无人机识别到频谱语义认知与 Spectral Token 压缩识别的体系化方法。",
       "以第一作者在信息安全与无线通信领域权威期刊 IEEE TIFS（CCF-A）、IEEE TCCN（JCR Q1）、IEEE WCL、IEEE CL 发表学术论文 4 篇。"
     ],
     en: [
-      "Conducted systematic research on dynamic-environment drone RF fingerprint identification (RFFI) and lightweight neural networks with fixed classifiers, advancing a unified framework from closed-set recognition to open-set drone identification, semantic cognition, and spectral-token compressed time-frequency recognition.",
+      "Conducted systematic research on dynamic-environment drone RF fingerprint identification (RFFI) and lightweight neural networks with fixed classifiers, advancing a unified framework from closed-set recognition to open-set drone identification, semantic cognition, and spectral-token compressed recognition.",
       "Published 4 first-author journal papers in IEEE TIFS (CCF-A), IEEE TCCN (JCR Q1), IEEE WCL, and IEEE CL."
     ]
   }
