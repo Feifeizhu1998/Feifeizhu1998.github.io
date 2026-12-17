@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="60" y1="40" x2="260" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="28" fill="url(#bgGrad)"/>
+  <!-- Subtle RF concentric rings -->
+  <circle cx="160" cy="130" r="108" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/>
+  <circle cx="160" cy="130" r="82" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+  <!-- Scholar silhouette -->
+  <circle cx="160" cy="122" r="46" fill="url(#accentGrad)" opacity="0.9"/>
+  <path d="M76 268C76 222.713 113.608 186 160 186C206.392 186 244 222.713 244 268V282H76V268Z" fill="url(#accentGrad)" opacity="0.88"/>
+  <!-- Subtle spectrum wave at bottom -->
+  <path d="M32 286 Q65 270 96 286 T160 286 T224 286 T288 286" stroke="#1E40AF" stroke-width="2" fill="none" opacity="0.35"/>
+  <rect x="64" y="22" width="192" height="26" rx="13" fill="#FFFFFF" opacity="0.92"/>
+  <text x="160" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">替换为个人照片 assets/profile.jpg</text>
+</svg>
