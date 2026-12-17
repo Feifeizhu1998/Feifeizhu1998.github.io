@@ -10,7 +10,7 @@ window.SITE_DATA = {
     avatar: "./assets/profile.jpg",
     avatarFallback: "./assets/avatar-placeholder.svg",
     highlightAuthorNames: ["Feifei Zhu", "Zhu, Feifei"],
-    advisorUrl: "http://faculty.nuaa.edu.cn/_s66/wQH/main.psp",
+    advisorUrl: "https://cog.nuaa.edu.cn/2017/0224/c988a25158/page.htm",
 
     // 接收数据集百度网盘申请的联系邮箱（如填入您的南航邮箱 "xxx@nuaa.edu.cn"，申请人点击发送邮件将直达该邮箱；留空则自动通过本仓库 GitHub Issue 接收申请通知）
     requestEmail: "",
@@ -20,19 +20,21 @@ window.SITE_DATA = {
       name: "Feifei Zhu",
       role: "博士研究生（2024 – 至今） · 信息与通信工程",
       affiliation: "南京航空航天大学（NUAA） · 电子信息工程学院",
-      advisorPrefix: "导师：",
-      advisorName: "吴启晖 教授",
-      advisorNote: "（IEEE Fellow，长江学者特聘教授）",
-      bio: "目前于南京航空航天大学（NUAA）电子信息工程学院信息与通信工程专业攻读博士学位（2024 年入学），师从吴启晖教授。研究工作围绕动态复杂电磁环境下的无人机射频信号识别、射频指纹识别（RFFI）与轻量化深度神经网络设计展开体系化探索，研究脉络涵盖从封闭集识别到开放集未知目标识别，并进一步向电磁频谱语义认知演进；当前重点研究基于频谱词元（Spectral Token）压缩理论的无人机时频信号识别方法与基础理论。"
+      advisorName: "吴启晖教授",
+      bioBeforeAdvisor:
+        "目前于南京航空航天大学（NUAA）电子信息工程学院信息与通信工程专业攻读博士学位（2024 年入学），师从",
+      bioAfterAdvisor:
+        "。研究工作围绕动态复杂电磁环境下的无人机射频信号识别、射频指纹识别（RFFI）与轻量化深度神经网络设计展开体系化探索，研究脉络涵盖从封闭集识别到开放集未知目标识别，并进一步向电磁频谱语义认知演进；当前重点研究基于频谱词元（Spectral Token）压缩理论的无人机时频信号识别方法与基础理论。"
     },
     en: {
       name: "Feifei Zhu",
       role: "Ph.D. Candidate in Information and Communication Engineering (2024 – Present)",
       affiliation: "College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics (NUAA)",
-      advisorPrefix: "Advisor: ",
       advisorName: "Prof. Qihui Wu",
-      advisorNote: " (IEEE Fellow)",
-      bio: "I am currently pursuing the Ph.D. degree in Information and Communication Engineering with the College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics (NUAA), Nanjing, China, under the supervision of Prof. Qihui Wu. My work conducts a systematic investigation into drone RF signal recognition, radio frequency fingerprint identification (RFFI), and lightweight neural network design in dynamic electromagnetic environments—evolving from closed-set recognition to open-set identification and electromagnetic semantic cognition. Currently, I focus on spectral-token compression theory and methods for time-frequency drone RF recognition."
+      bioBeforeAdvisor:
+        "I am currently pursuing the Ph.D. degree in Information and Communication Engineering with the College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics (NUAA), Nanjing, China, under the supervision of ",
+      bioAfterAdvisor:
+        ". My work conducts a systematic investigation into drone RF signal recognition, radio frequency fingerprint identification (RFFI), and lightweight neural network design in dynamic electromagnetic environments—evolving from closed-set recognition to open-set identification and electromagnetic semantic cognition. Currently, I focus on spectral-token compression theory and methods for time-frequency drone RF recognition."
     },
 
     links: {
@@ -49,11 +51,11 @@ window.SITE_DATA = {
       period: "2024 – Present",
       zh: {
         school: "南京航空航天大学（NUAA）",
-        detail: "电子信息工程学院 · 信息与通信工程专业 · 博士在读（导师：吴启晖 教授）"
+        detail: "电子信息工程学院 · 信息与通信工程专业 · 博士在读"
       },
       en: {
         school: "Nanjing University of Aeronautics and Astronautics (NUAA)",
-        detail: "Ph.D. Candidate in Information and Communication Engineering, College of Electronic and Information Engineering (Advisor: Prof. Qihui Wu)"
+        detail: "Ph.D. Candidate in Information and Communication Engineering, College of Electronic and Information Engineering"
       }
     }
   ],

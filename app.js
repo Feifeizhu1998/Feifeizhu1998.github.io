@@ -117,8 +117,6 @@
     document.getElementById("profile-name").textContent = p.name;
     document.getElementById("profile-role").textContent = p.role;
     document.getElementById("profile-affil").textContent = p.affiliation;
-    document.getElementById("profile-advisor").innerHTML =
-      `${esc(p.advisorPrefix)}<a href="${esc(DATA.profile.advisorUrl)}" target="_blank" rel="noopener">${esc(p.advisorName)}</a>${esc(p.advisorNote)}`;
 
     const L = DATA.profile.links || {};
     const linkItems = [];
@@ -135,7 +133,8 @@
       linkItems.push(`<a href="${esc(L.github)}" target="_blank" rel="noopener">GitHub</a>`);
     }
     document.getElementById("profile-links").innerHTML = linkItems.join(" &nbsp;/&nbsp; ");
-    document.getElementById("profile-bio").textContent = p.bio;
+    document.getElementById("profile-bio").innerHTML =
+      `${esc(p.bioBeforeAdvisor)}<a href="${esc(DATA.profile.advisorUrl)}" target="_blank" rel="noopener">${esc(p.advisorName)}</a>${esc(p.bioAfterAdvisor)}`;
 
     // Education
     const sep = lang === "zh" ? "，" : ", ";
