@@ -133,8 +133,7 @@
       linkItems.push(`<a href="${esc(L.github)}" target="_blank" rel="noopener">GitHub</a>`);
     }
     document.getElementById("profile-links").innerHTML = linkItems.join(" &nbsp;/&nbsp; ");
-    document.getElementById("profile-bio").innerHTML =
-      `${esc(p.bioBeforeAdvisor)}<a href="${esc(DATA.profile.advisorUrl)}" target="_blank" rel="noopener">${esc(p.advisorName)}</a>${esc(p.bioAfterAdvisor)}`;
+    document.getElementById("profile-bio").textContent = p.bio;
 
     // Education
     const sep = lang === "zh" ? "，" : ", ";
