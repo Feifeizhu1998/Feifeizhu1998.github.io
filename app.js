@@ -141,7 +141,11 @@
     document.getElementById("edu-list").innerHTML = (DATA.education || [])
       .map((e) => {
         const info = e[lang];
-        return `<li><span class="edu-time">${esc(e.period)}</span> <strong>${esc(info.school)}</strong>${sep}${esc(info.detail)}</li>`;
+        const detailHtml =
+          info.advisorName && e.advisorUrl
+            ? `${esc(info.detail)}<a href="${esc(e.advisorUrl)}" target="_blank" rel="noopener">${esc(info.advisorName)}</a>${esc(info.detailAfter || "")}`
+            : esc(info.detail);
+        return `<li><span class="edu-time">${esc(e.period)}</span> <strong>${esc(info.school)}</strong>${sep}${detailHtml}</li>`;
       })
       .join("");
 
