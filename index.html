@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Feifei Zhu | Nanjing University of Aeronautics and Astronautics</title>
-  <meta name="description" content="Academic homepage of Feifei Zhu, Ph.D. Candidate at NUAA, advised by Prof. Qihui Wu. Research on Drone RF Signal Recognition and RF Fingerprinting." />
+  <meta name="description" content="Academic homepage of Feifei Zhu, Ph.D. Candidate in Information and Communication Engineering at NUAA, advised by Prof. Qihui Wu." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,68 +15,99 @@
     <div class="wrapper topbar-inner">
       <a href="#top" class="site-title" id="nav-name">Feifei Zhu</a>
       <nav class="nav-links">
-        <a href="#publications" data-i18n="navPubs">Publications</a>
-        <a href="#education" data-i18n="navEdu">Education</a>
-        <a href="#resources" data-i18n="navRes">Code &amp; Datasets</a>
-        <button id="lang-btn" class="lang-switch" type="button">中文</button>
+        <a href="#education" data-i18n="navEdu">学历与方向</a>
+        <a href="#publications" data-i18n="navPubs">学术论文</a>
+        <a href="#resources" data-i18n="navRes">代码与数据集</a>
+        <a href="#achievements" data-i18n="navAch">所获成果</a>
+        <button id="lang-btn" class="lang-link" type="button">English</button>
       </nav>
     </div>
   </header>
 
   <main id="top" class="wrapper page-body">
-    <!-- 顶部个人信息 + 3:4 标准证件照 -->
-    <section class="profile-section">
-      <div class="profile-main">
+    <!-- 个人信息与标准证件照 -->
+    <section class="profile-header">
+      <div class="profile-text">
         <h1 id="profile-name">Feifei Zhu</h1>
-        <p class="profile-role" id="profile-role"></p>
-        <p class="profile-affil" id="profile-affil"></p>
-        <p class="profile-advisor" id="profile-advisor"></p>
+        <p class="profile-meta" id="profile-role"></p>
+        <p class="profile-meta" id="profile-affil"></p>
+        <p class="profile-meta" id="profile-advisor"></p>
+        <p class="profile-links" id="profile-links"></p>
         <p class="profile-bio" id="profile-bio"></p>
-        <div class="profile-links" id="profile-links"></div>
       </div>
-
-      <div class="profile-photo-box">
-        <img id="profile-photo" src="./assets/profile.jpg" alt="Feifei Zhu" />
+      <div class="profile-photo">
+        <img id="profile-img" src="./assets/profile.jpg" alt="Feifei Zhu" />
       </div>
     </section>
 
-    <!-- 学历背景 & 研究方向 -->
+    <!-- 学历背景 -->
     <section id="education" class="section">
-      <div class="split-row">
-        <div class="split-col">
-          <h2 class="section-title" data-i18n="secEdu">Education</h2>
-          <div id="edu-container"></div>
-        </div>
-        <div class="split-col">
-          <h2 class="section-title" data-i18n="secInterests">Research Interests</h2>
-          <ul class="clean-list" id="interests-list"></ul>
-        </div>
-      </div>
+      <h2 class="sec-heading" data-i18n="secEdu">学历背景</h2>
+      <ul class="plain-list" id="edu-list"></ul>
     </section>
 
-    <!-- 代表性论文（博士 Trans / 硕士 Letters） -->
+    <!-- 研究方向 -->
+    <section id="interests" class="section">
+      <h2 class="sec-heading" data-i18n="secInterests">研究方向</h2>
+      <ul class="bullet-list" id="interests-list"></ul>
+    </section>
+
+    <!-- 学术论文 -->
     <section id="publications" class="section">
-      <h2 class="section-title" data-i18n="secPubs">Publications</h2>
+      <h2 class="sec-heading" data-i18n="secPubs">学术论文</h2>
       <div id="pubs-container"></div>
     </section>
 
-    <!-- 代码与数据集 -->
+    <!-- 开源代码与数据集（经典纯文本学术样式 + 百度网盘实名申请） -->
     <section id="resources" class="section">
-      <h2 class="section-title" data-i18n="secRes">Code &amp; Datasets</h2>
-      <div class="res-grid" id="res-container"></div>
+      <h2 class="sec-heading" data-i18n="secRes">开源代码与数据集</h2>
+      <ul class="bullet-list resource-list">
+        <li>
+          <strong id="ds-title"></strong>：<span id="ds-desc"></span>
+          <button type="button" id="toggle-ds-form" class="bracket-btn"></button>
+
+          <!-- 内联极简学术申请表 -->
+          <form id="ds-request-form" class="ds-form" hidden novalidate>
+            <div class="ds-form-row">
+              <label>
+                <span data-i18n="lblName">姓名</span>
+                <input type="text" id="req-name" required />
+              </label>
+              <label>
+                <span data-i18n="lblOrg">所在单位</span>
+                <input type="text" id="req-org" required />
+              </label>
+              <label>
+                <span data-i18n="lblEmail">学术/工作邮箱</span>
+                <input type="email" id="req-email" required />
+              </label>
+            </div>
+            <div class="ds-form-actions">
+              <button type="submit" class="submit-text-btn" data-i18n="btnSubmitReq">提交个人申请</button>
+              <span class="ds-hint" data-i18n="dsFormHint">（仅限非商业学术研究用途）</span>
+            </div>
+            <div id="ds-response-msg" class="ds-response" hidden></div>
+          </form>
+        </li>
+
+        <li>
+          <strong id="code-title"></strong>：<span id="code-desc"></span>
+          <a id="code-link" href="https://github.com/Feifeizhu1998" target="_blank" rel="noopener">github.com/Feifeizhu1998</a>
+        </li>
+      </ul>
     </section>
 
-    <!-- 所获成果概览 -->
-    <section id="highlights" class="section">
-      <h2 class="section-title" data-i18n="secHighlights">Academic Highlights</h2>
-      <ul class="clean-list" id="highlights-list"></ul>
+    <!-- 所获成果 -->
+    <section id="achievements" class="section">
+      <h2 class="sec-heading" data-i18n="secAch">所获成果</h2>
+      <ul class="bullet-list" id="ach-list"></ul>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrapper footer-inner">
-      <span id="footer-text"></span>
-      <a href="https://github.com/Feifeizhu1998" target="_blank" rel="noopener">github.com/Feifeizhu1998</a>
+      <span id="footer-copy"></span>
+      <span>Last updated: 2026</span>
     </div>
   </footer>
 

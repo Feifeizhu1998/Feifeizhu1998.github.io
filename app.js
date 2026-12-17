@@ -1,43 +1,77 @@
 (function () {
   const DATA = window.SITE_DATA;
-  let lang = DATA.defaultLang || "en";
+  let lang = DATA.defaultLang || "zh";
 
-  const LABELS = {
-    en: {
-      switchBtn: "中文",
-      navPubs: "Publications",
-      navEdu: "Education",
-      navRes: "Code & Datasets",
-      secEdu: "Education",
-      secInterests: "Research Interests",
-      secPubs: "Publications",
-      secRes: "Code & Datasets",
-      secHighlights: "Academic Highlights",
-      doiBtn: "DOI / IEEE Xplore",
-      scholarBtn: "Google Scholar",
-      codeBtn: "Code",
-      dataBtn: "Dataset",
-      bibBtn: "BibTeX",
-      copyBtn: "Copy",
-      copiedBtn: "Copied ✓"
-    },
+  const I18N = {
     zh: {
       switchBtn: "English",
-      navPubs: "学术论文",
       navEdu: "学历与方向",
+      navPubs: "学术论文",
       navRes: "代码与数据集",
+      navAch: "所获成果",
       secEdu: "学历背景",
       secInterests: "研究方向",
       secPubs: "学术论文",
       secRes: "开源代码与数据集",
-      secHighlights: "所获成果",
-      doiBtn: "DOI / IEEE 原文",
-      scholarBtn: "Google Scholar 引用",
-      codeBtn: "代码",
-      dataBtn: "数据集",
-      bibBtn: "BibTeX",
-      copyBtn: "复制",
-      copiedBtn: "已复制 ✓"
+      secAch: "所获成果",
+      doi: "DOI",
+      scholar: "Google Scholar",
+      bib: "BibTeX",
+      copy: "复制",
+      copied: "已复制",
+      reqToggleOpen: "[百度网盘下载申请]",
+      reqToggleClose: "[收起申请栏]",
+      lblName: "姓名 *",
+      lblOrg: "所在单位（高校/科研院所） *",
+      lblEmail: "学术/工作邮箱 *",
+      phName: "请输入您的真实姓名",
+      phOrg: "例如：南京航空航天大学",
+      phEmail: "用于接收百度网盘链接与提取码",
+      btnSubmitReq: "提交个人申请",
+      dsFormHint: "（仅限非商业学术研究用途，核实后点对点发送网盘链接）",
+      errIncomplete: "请完整填写您的姓名、所在单位与有效接收邮箱。",
+      respSuccessPrefix: "已受理 ",
+      respSuccessMid: "（",
+      respSuccessSuffix:
+        "）的百度网盘数据集申请请求。请点击下方任一方式完成登记发送，核实后将及时把百度网盘下载链接与提取码发送至您的邮箱：",
+      sendIssueBtn: "[提交申请登记单（推荐）]",
+      sendMailBtn: "[发送邮件申请]",
+      copyReqBtn: "[复制申请文本]"
+    },
+    en: {
+      switchBtn: "中文",
+      navEdu: "Education",
+      navPubs: "Publications",
+      navRes: "Code & Datasets",
+      navAch: "Achievements",
+      secEdu: "Education",
+      secInterests: "Research Interests",
+      secPubs: "Publications",
+      secRes: "Code & Datasets",
+      secAch: "Research Achievements",
+      doi: "DOI",
+      scholar: "Google Scholar",
+      bib: "BibTeX",
+      copy: "Copy",
+      copied: "Copied",
+      reqToggleOpen: "[Request Baidu Netdisk Access]",
+      reqToggleClose: "[Hide Request Form]",
+      lblName: "Full Name *",
+      lblOrg: "Institution / Affiliation *",
+      lblEmail: "Institutional Email *",
+      phName: "Your full name",
+      phOrg: "e.g., University / Research Institute",
+      phEmail: "Email to receive Baidu Netdisk link & code",
+      btnSubmitReq: "Submit Request",
+      dsFormHint: "(Non-commercial academic use only; link & extraction code sent upon verification)",
+      errIncomplete: "Please fill in your full name, affiliation, and a valid email address.",
+      respSuccessPrefix: "Application prepared for ",
+      respSuccessMid: " (",
+      respSuccessSuffix:
+        "). Please confirm submission via the link below; the Baidu Netdisk link and extraction code will be sent to your email upon verification: ",
+      sendIssueBtn: "[Confirm & Send Application]",
+      sendMailBtn: "[Send via Email]",
+      copyReqBtn: "[Copy Application Text]"
     }
   };
 
@@ -49,34 +83,34 @@
       .replace(/"/g, "&quot;");
   }
 
-  function highlightAuthors(authors) {
+  function formatAuthors(authors) {
     let out = esc(authors);
-    (DATA.profile.highlightAuthorNames || []).forEach((name) => {
-      const target = esc(name);
-      out = out.split(target).join(`<span class="me">${target}</span>`);
+    (DATA.profile.highlightAuthorNames || []).forEach((n) => {
+      const target = esc(n);
+      out = out.split(target).join(`<span class="author-self">${target}</span>`);
     });
     return out;
   }
 
   function render() {
-    const t = LABELS[lang];
+    const t = I18N[lang];
     const p = DATA.profile[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const k = el.getAttribute("data-i18n");
-      if (t[k]) el.textContent = t[k];
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) el.textContent = t[key];
     });
     document.getElementById("lang-btn").textContent = t.switchBtn;
 
     // Photo
-    const photo = document.getElementById("profile-photo");
-    photo.onerror = function () {
-      if (photo.src.indexOf("avatar-placeholder.svg") === -1) {
-        photo.src = DATA.profile.avatarFallback;
+    const img = document.getElementById("profile-img");
+    img.onerror = function () {
+      if (img.src.indexOf("avatar-placeholder.svg") === -1) {
+        img.src = DATA.profile.avatarFallback;
       }
     };
-    photo.src = DATA.profile.avatar;
+    img.src = DATA.profile.avatar;
 
     // Profile
     document.getElementById("nav-name").textContent = p.name;
@@ -84,144 +118,178 @@
     document.getElementById("profile-role").textContent = p.role;
     document.getElementById("profile-affil").textContent = p.affiliation;
     document.getElementById("profile-advisor").innerHTML =
-      `${esc(p.advisorPrefix)}<a href="${esc(DATA.profile.advisorUrl)}" target="_blank" rel="noopener"><strong>${esc(p.advisorName)}</strong></a>${esc(p.advisorNote)}`;
-    document.getElementById("profile-bio").textContent = p.bio;
+      `${esc(p.advisorPrefix)}<a href="${esc(DATA.profile.advisorUrl)}" target="_blank" rel="noopener">${esc(p.advisorName)}</a>${esc(p.advisorNote)}`;
 
     const L = DATA.profile.links || {};
-    const pills = [];
-    if (p.email) {
-      pills.push(`<a class="pill-link" href="mailto:${esc(p.email)}">Email</a>`);
+    const linkItems = [];
+    if (DATA.profile.requestEmail) {
+      linkItems.push(`<a href="mailto:${esc(DATA.profile.requestEmail)}">Email</a>`);
     }
     if (L.googleScholar) {
-      pills.push(`<a class="pill-link" href="${esc(L.googleScholar)}" target="_blank" rel="noopener">Google Scholar</a>`);
+      linkItems.push(`<a href="${esc(L.googleScholar)}" target="_blank" rel="noopener">Google Scholar</a>`);
     }
     if (L.orcid) {
-      pills.push(`<a class="pill-link" href="${esc(L.orcid)}" target="_blank" rel="noopener">ORCID</a>`);
+      linkItems.push(`<a href="${esc(L.orcid)}" target="_blank" rel="noopener">ORCID</a>`);
     }
     if (L.github) {
-      pills.push(`<a class="pill-link" href="${esc(L.github)}" target="_blank" rel="noopener">GitHub</a>`);
+      linkItems.push(`<a href="${esc(L.github)}" target="_blank" rel="noopener">GitHub</a>`);
     }
-    document.getElementById("profile-links").innerHTML = pills.join("");
+    document.getElementById("profile-links").innerHTML = linkItems.join(" &nbsp;/&nbsp; ");
+    document.getElementById("profile-bio").textContent = p.bio;
 
     // Education
-    document.getElementById("edu-container").innerHTML = (DATA.education || [])
+    const sep = lang === "zh" ? "，" : ", ";
+    document.getElementById("edu-list").innerHTML = (DATA.education || [])
       .map((e) => {
         const info = e[lang];
-        return `
-          <div class="edu-item">
-            <div class="edu-period">${esc(e.period)}</div>
-            <div class="edu-school">${esc(info.school)}</div>
-            <p class="edu-degree">${esc(info.degree)}</p>
-            <p class="edu-note">${esc(info.note)}</p>
-          </div>
-        `;
+        return `<li><span class="edu-time">${esc(e.period)}</span> <strong>${esc(info.school)}</strong>${sep}${esc(info.detail)}</li>`;
       })
       .join("");
 
     // Research Interests
     document.getElementById("interests-list").innerHTML = (DATA.researchInterests[lang] || [])
-      .map((item) => `<li>${esc(item)}</li>`)
+      .map((x) => `<li>${esc(x)}</li>`)
       .join("");
 
     // Publications
-    const allBibs = {};
+    const bibMap = {};
     document.getElementById("pubs-container").innerHTML = (DATA.publicationGroups || [])
-      .map((group) => {
-        const gTitle = lang === "zh" ? group.titleZh : group.titleEn;
-        const itemsHtml = (group.items || [])
+      .map((g) => {
+        const gTitle = lang === "zh" ? g.titleZh : g.titleEn;
+        const rows = (g.items || [])
           .map((pub) => {
-            allBibs[pub.id] = pub.bibtex;
-            const actions = [];
+            bibMap[pub.id] = pub.bibtex;
+            const links = [];
             if (pub.doiUrl) {
-              actions.push(`<a class="action-tag" href="${esc(pub.doiUrl)}" target="_blank" rel="noopener">${esc(t.doiBtn)}</a>`);
+              links.push(`[<a href="${esc(pub.doiUrl)}" target="_blank" rel="noopener">${esc(t.doi)}</a>]`);
             }
             if (pub.scholarUrl) {
-              actions.push(`<a class="action-tag" href="${esc(pub.scholarUrl)}" target="_blank" rel="noopener">${esc(t.scholarBtn)}</a>`);
-            }
-            if (pub.codeUrl) {
-              actions.push(`<a class="action-tag" href="${esc(pub.codeUrl)}" target="_blank" rel="noopener">${esc(t.codeBtn)}</a>`);
-            }
-            if (pub.datasetUrl) {
-              actions.push(`<a class="action-tag" href="${esc(pub.datasetUrl)}" target="_blank" rel="noopener">${esc(t.dataBtn)}</a>`);
+              links.push(`[<a href="${esc(pub.scholarUrl)}" target="_blank" rel="noopener">${esc(t.scholar)}</a>]`);
             }
             if (pub.bibtex) {
-              actions.push(`<button class="action-tag bib-btn" type="button" data-id="${esc(pub.id)}">${esc(t.bibBtn)}</button>`);
+              links.push(`[<button type="button" class="bracket-btn bib-toggle" data-id="${esc(pub.id)}">${esc(t.bib)}</button>]`);
             }
-
             return `
-              <li class="pub-item">
-                <div class="pub-header-line">
-                  <span class="pub-badge">${esc(pub.badge)}</span>
-                  <a class="pub-title" href="${esc(pub.doiUrl || "#")}" target="_blank" rel="noopener">${esc(pub.title)}</a>
-                </div>
-                <p class="pub-authors">${highlightAuthors(pub.authors)}</p>
-                <p class="pub-venue">${esc(pub.venue)}</p>
-                <div class="pub-actions">${actions.join("")}</div>
-                <div class="bib-panel" id="bib-${esc(pub.id)}" hidden>
-                  <button class="bib-copy" type="button" data-copy="${esc(pub.id)}">${esc(t.copyBtn)}</button>
+              <li class="pub-entry">
+                ${formatAuthors(pub.authors)},
+                "<span class="pub-title-text">${esc(pub.title)}</span>,"
+                <span class="pub-venue-text">${esc(pub.venue)}</span>
+                <span class="pub-brackets">${links.join(" ")}</span>
+                <div class="bib-block" id="bib-${esc(pub.id)}" hidden>
+                  <button type="button" class="bib-copy-btn" data-copy="${esc(pub.id)}">${esc(t.copy)}</button>
                   <pre><code>${esc(pub.bibtex)}</code></pre>
                 </div>
               </li>
             `;
           })
           .join("");
-
-        return `
-          <div class="pub-group">
-            <h3 class="pub-group-heading">${esc(gTitle)}</h3>
-            <ol class="pub-ol">${itemsHtml}</ol>
-          </div>
-        `;
+        return `<h3 class="pub-subhead">${esc(gTitle)}</h3><ol class="pub-list">${rows}</ol>`;
       })
       .join("");
 
-    document.querySelectorAll(".bib-btn").forEach((btn) => {
+    document.querySelectorAll(".bib-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const panel = document.getElementById("bib-" + btn.getAttribute("data-id"));
-        if (panel) panel.hidden = !panel.hidden;
+        const box = document.getElementById("bib-" + btn.getAttribute("data-id"));
+        if (box) box.hidden = !box.hidden;
       });
     });
 
-    document.querySelectorAll(".bib-copy").forEach((btn) => {
+    document.querySelectorAll(".bib-copy-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-copy");
-        if (allBibs[id] && navigator.clipboard) {
-          navigator.clipboard.writeText(allBibs[id]).then(() => {
-            btn.textContent = LABELS[lang].copiedBtn;
+        if (bibMap[id] && navigator.clipboard) {
+          navigator.clipboard.writeText(bibMap[id]).then(() => {
+            btn.textContent = I18N[lang].copied;
             setTimeout(() => {
-              btn.textContent = LABELS[lang].copyBtn;
-            }, 1600);
+              btn.textContent = I18N[lang].copy;
+            }, 1500);
           });
         }
       });
     });
 
     // Code & Datasets
-    document.getElementById("res-container").innerHTML = (DATA.resources[lang] || [])
-      .map(
-        (r) => `
-        <div class="res-box">
-          <div class="res-type">${esc(r.type)}</div>
-          <h3 class="res-name">${esc(r.name)}</h3>
-          <p class="res-desc">${esc(r.desc)}</p>
-          <a class="res-link" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.linkText)}</a>
-        </div>
-      `
-      )
+    const cd = DATA.codeAndDatasets[lang];
+    document.getElementById("ds-title").textContent = cd.datasetTitle;
+    document.getElementById("ds-desc").textContent = cd.datasetDesc;
+    document.getElementById("code-title").textContent = cd.codeTitle;
+    document.getElementById("code-desc").textContent = cd.codeDesc;
+    document.getElementById("code-link").href = cd.codeUrl;
+
+    const dsForm = document.getElementById("ds-request-form");
+    document.getElementById("toggle-ds-form").textContent = dsForm.hidden ? t.reqToggleOpen : t.reqToggleClose;
+    document.getElementById("req-name").placeholder = t.phName;
+    document.getElementById("req-org").placeholder = t.phOrg;
+    document.getElementById("req-email").placeholder = t.phEmail;
+
+    // Achievements
+    document.getElementById("ach-list").innerHTML = (DATA.achievements[lang] || [])
+      .map((a) => `<li>${esc(a)}</li>`)
       .join("");
 
-    // Highlights
-    document.getElementById("highlights-list").innerHTML = (DATA.highlights[lang] || [])
-      .map((h) => `<li>${esc(h)}</li>`)
-      .join("");
-
-    // Footer
-    document.getElementById("footer-text").textContent = `© ${new Date().getFullYear()} Feifei Zhu · Nanjing University of Aeronautics and Astronautics`;
+    document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} Feifei Zhu · Nanjing University of Aeronautics and Astronautics`;
   }
 
+  // Language switch
   document.getElementById("lang-btn").addEventListener("click", () => {
-    lang = lang === "en" ? "zh" : "en";
+    lang = lang === "zh" ? "en" : "zh";
     render();
+  });
+
+  // Dataset Baidu Netdisk request form toggle & personal response handler
+  const dsForm = document.getElementById("ds-request-form");
+  const toggleBtn = document.getElementById("toggle-ds-form");
+  const respBox = document.getElementById("ds-response-msg");
+
+  toggleBtn.addEventListener("click", () => {
+    dsForm.hidden = !dsForm.hidden;
+    toggleBtn.textContent = dsForm.hidden ? I18N[lang].reqToggleOpen : I18N[lang].reqToggleClose;
+  });
+
+  dsForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = I18N[lang];
+    const name = document.getElementById("req-name").value.trim();
+    const org = document.getElementById("req-org").value.trim();
+    const email = document.getElementById("req-email").value.trim();
+
+    if (!name || !org || !email || email.indexOf("@") === -1) {
+      respBox.hidden = false;
+      respBox.textContent = t.errIncomplete;
+      return;
+    }
+
+    const subject = `[Dataset Request / 百度网盘数据集申请] ${name} - ${org}`;
+    const bodyText =
+      `申请人姓名 (Name): ${name}\n` +
+      `所在单位 (Affiliation): ${org}\n` +
+      `接收邮箱 (Email): ${email}\n` +
+      `申请内容: 申请获取无人机射频信号识别数据集百度网盘下载链接与提取码（承诺仅用于非商业学术研究）。`;
+
+    const issueUrl =
+      `${DATA.profile.requestIssueRepo}/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+    const actionLinks = [];
+    if (DATA.profile.requestEmail) {
+      const mailUrl = `mailto:${DATA.profile.requestEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      actionLinks.push(`<a href="${esc(mailUrl)}">${esc(t.sendMailBtn)}</a>`);
+    }
+    actionLinks.push(`<a href="${esc(issueUrl)}" target="_blank" rel="noopener">${esc(t.sendIssueBtn)}</a>`);
+    actionLinks.push(`<button type="button" class="bracket-btn" id="copy-req-text">${esc(t.copyReqBtn)}</button>`);
+
+    respBox.hidden = false;
+    respBox.innerHTML =
+      `${esc(t.respSuccessPrefix)}<strong>${esc(name)}</strong>${esc(t.respSuccessMid)}${esc(org)} · ${esc(email)}${esc(t.respSuccessSuffix)} ` +
+      actionLinks.join(" &nbsp; ");
+
+    const copyReqBtn = document.getElementById("copy-req-text");
+    if (copyReqBtn && navigator.clipboard) {
+      copyReqBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(bodyText).then(() => {
+          copyReqBtn.textContent = `[${I18N[lang].copied}]`;
+        });
+      });
+    }
   });
 
   render();
